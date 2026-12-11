@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" data-en-content="Manage your Epic friends, browse the Fortnite Item Shop and send gifts from your own account directly in Telegram." content="HushChecker — Telegram-бот для управления друзьями Epic, просмотра магазина Fortnite и отправки подарков со своего аккаунта.">
+  <meta name="theme-color" content="#080808">
+  <link rel="canonical" href="https://0xrin.dev/hushchecker/">
+  <title data-en="HushChecker — Telegram bot">HushChecker — Telegram-бот</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=9">
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="frame bar">
+      <a class="brand" href="#top">HushChecker</a>
+      <nav id="nav" aria-label="Навигация по проекту" data-en-aria="Project navigation">
+        <a href="#top" data-en="Home" aria-current="page">Главная</a>
+        <a href="#features" data-en="Features">Возможности</a>
+        <a href="privacy/" data-en="Privacy">Приватность</a>
+      </nav>
+      <div class="language-switch" role="group" aria-label="Язык" data-en-aria="Language" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12H21"/></svg>
+        <button type="button" lang="ru" data-language="ru" aria-label="Русский" aria-pressed="true">RU</button>
+        <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <button class="menu" type="button" aria-label="Меню" data-en-aria="Menu" aria-controls="nav" aria-expanded="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8H21M3 16H21"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="frame hero-inner">
+        <div class="hero-copy">
+          <h1 id="headline"><span>HUSH</span><span>CHECKER</span></h1>
+          <p class="lead" data-en="Manage your Epic friends and send Fortnite gifts directly in Telegram.">Управляй друзьями Epic и отправляй подарки в Fortnite прямо из Telegram.</p>
+          <div class="actions">
+            <a class="button" href="https://t.me/servethebeam"><svg class="plane" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.8 4.6c.23-1.09-.43-1.63-1.46-1.2L2.26 10.39c-1.24.49-1.22 1.17-.21 1.49l4.65 1.45 10.78-6.8c.52-.31.99-.15.6.2l-8.73 7.88-.34 4.75c.49 0 .7-.21.98-.48l2.28-2.22 4.74 3.5c.87.49 1.48.24 1.7-.81Z"/></svg><span data-en="Contact">Связаться</span><svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></a>
+            <a class="more" href="#features"><span data-en="Learn more">Подробнее</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3V21M5 14 12 21 19 14"/></svg></a>
+          </div>
+        </div>
+        <figure class="cosmetic">
+          <div class="cosmetic-stage">
+            <div class="portrait">
+              <img src="assets/hush-duo.png" width="1024" height="1024"
+                alt="Два образа Double Agent Hush в белом и чёрном костюмах с золотыми масками"
+                data-en-alt="Double Agent Hush in the white and black Shadow styles with gold masks"
+                fetchpriority="high">
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+    <section class="project-overview frame" id="features" aria-labelledby="features-title">
+      <h2 id="features-title"><span data-en="Features">Возможности</span></h2>
+      <div class="overview-grid">
+        <article class="overview-card">
+          <div class="card-top"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2M16 4a4 4 0 0 1 0 7m2 3q4 1 4 6"/></svg></div>
+          <h3 data-en="Epic account">Аккаунт Epic</h3>
+          <p data-en="View your Epic profile and friends list. Add friends or remove them from your own account in Telegram.">Открывай профиль Epic и список друзей. Добавляй и удаляй друзей своего аккаунта прямо в Telegram.</p>
+        </article>
+        <article class="overview-card">
+          <div class="card-top"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 1.5 7.5 12 13 22.5 7.5ZM2 12l10 5.5L22 12M2 16.5 12 22l10-5.5"/></svg></div>
+          <h3 data-en="Locker">Шкафчик</h3>
+          <p data-en="Sign in to your Epic account and HushChecker immediately shows your Fortnite locker in Telegram. Browse outfits, pickaxes and other items by category, or see your whole collection in one image.">Войди в аккаунт Epic, и HushChecker сразу покажет твой шкафчик Fortnite в Telegram. Листай скины, кирки и другие предметы по категориям или открой всю коллекцию одной картинкой.</p>
+        </article>
+        <article class="overview-card">
+          <div class="card-top"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 7h14l2 14H3L5 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg></div>
+          <h3 data-en="Item Shop">Магазин</h3>
+          <p data-en="Browse the Fortnite shop by category. Pick an item by number to see its price in V-Bucks.">Листай витрину Fortnite по категориям. Выбери предмет по номеру, чтобы узнать цену в В‑баксах.</p>
+        </article>
+        <article class="overview-card">
+          <div class="card-top"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20v5H2zM4 13v8h16v-8M12 8v13M12 8C2 8 4 1 8 3c2 1 3 3 4 5Zm0 0c10 0 8-7 4-5-2 1-3 3-4 5Z"/></svg></div>
+          <h3 data-en="Send gifts">Отправка подарков</h3>
+          <p data-en="Choose an eligible item from the Fortnite Item Shop and a friend. Send the gift from your account in Telegram.">Выбери в магазине Fortnite предмет, доступный для подарка, и получателя. Отправь подарок со своего аккаунта в Telegram.</p>
+        </article>
+      </div>
+    </section>
+    <section class="faq frame" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" data-en="FAQ">Вопросы</h2>
+      <div class="answers">
+        <details>
+          <summary data-en="Who can use HushChecker?">Кому доступен HushChecker?</summary>
+          <div><p><span data-en="HushChecker is in private testing. For questions about access,">HushChecker проходит закрытое тестирование. По вопросам доступа можно</span> <a href="https://t.me/servethebeam" data-en="contact support.">написать в поддержку.</a></p></div>
+        </details>
+        <details>
+          <summary data-en="How does Epic sign-in work?">Как работает вход через Epic?</summary>
+          <div><p data-en="Start sign-in from the bot and review the requested permissions on epicgames.com. Only approve a request you started. HushChecker never asks for your password or two-factor authentication code in chat.">Начни вход в боте и проверь запрашиваемые разрешения на epicgames.com. Подтверждай только тот вход, который начал сам. HushChecker не запрашивает в чате пароль или код двухфакторной аутентификации.</p></div>
+        </details>
+        <details>
+          <summary data-en="What will I see after signing in?">Что я увижу после входа?</summary>
+          <div><p data-en="HushChecker automatically loads your Epic profile and Fortnite locker after sign-in. Your items appear in a visual report in the chat.">Сразу после входа HushChecker автоматически загружает профиль Epic и шкафчик Fortnite. В чате появляется наглядный отчёт с твоими предметами.</p></div>
+        </details>
+        <details>
+          <summary data-en="How can I access or delete my data?">Как получить или удалить мои данные?</summary>
+          <div><p><span data-en="Contact">Напиши</span> <a href="https://t.me/servethebeam">@servethebeam</a> <span data-en="in Telegram and specify which account or data you mean. See the">в Telegram и укажи, о каком аккаунте или данных идёт речь. Подробнее в</span> <a href="privacy/#requests" data-en="privacy policy.">политике конфиденциальности.</a></p></div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer frame">
+    <a href="https://t.me/servethebeam" data-en="Contact">Связаться</a>
+    <a href="privacy/" data-en="Privacy Policy">Политика конфиденциальности</a>
+    <p lang="en">Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.</p>
+  </footer>
+  <script src="language.js?v=9" defer></script>
+  <script src="motion.js?v=9" defer></script>
+</body>
+</html>
