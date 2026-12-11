@@ -1,10 +1,74 @@
 [
-  { "title": "Accordion",         "artist": "Madvillain, Madlib, MF DOOM", "src": "audio/accordion.mp3",     "cover": "audio/covers/madvillainy.jpg"  },
-  { "title": "Meat Grinder",      "artist": "Madvillain, Madlib, MF DOOM", "src": "audio/meat-grinder.mp3",  "cover": "audio/covers/madvillainy.jpg"  },
-  { "title": "Curls",             "artist": "Madvillain, Madlib, MF DOOM", "src": "audio/curls.mp3",         "cover": "audio/covers/madvillainy.jpg"  },
-  { "title": "Strange Ways",      "artist": "Madvillain, Madlib, MF DOOM", "src": "audio/strange-ways.mp3",  "cover": "audio/covers/madvillainy.jpg"  },
-  { "title": "All Caps",          "artist": "Madvillain, Madlib, MF DOOM", "src": "audio/all-caps.mp3",      "cover": "audio/covers/madvillainy.jpg"  },
-  { "title": "One Beer",          "artist": "MF DOOM",                     "src": "audio/one-beer.mp3",      "cover": "audio/covers/MMFOOD.jpg"       },
-  { "title": "Vomitspit",         "artist": "MF DOOM",                     "src": "audio/vomitspit.mp3",     "cover": "audio/covers/MMFOOD.jpg"       },
-  { "title": "Bells Of DOOM",     "artist": "MF DOOM, The Prof.",          "src": "audio/bells-of-doom.mp3", "cover": "audio/covers/bells-of-doom.jpg"}
+  {
+    "title": "I Hear Voices Pt. 1",
+    "artist": "MF DOOM",
+    "cover": "audio/covers/operation-doomsday.jpg",
+    "src": "audio/i-hear-voices-pt-1.mp3"
+  },
+  {
+    "title": "Accordion",
+    "artist": "Madvillain, Madlib, MF DOOM",
+    "src": "audio/accordion.mp3",
+    "cover": "audio/covers/madvillainy.jpg"
+  },
+  {
+    "title": "Strange Ways",
+    "artist": "Madvillain, Madlib, MF DOOM",
+    "src": "audio/strange-ways.mp3",
+    "cover": "audio/covers/madvillainy.jpg"
+  },
+  {
+    "title": "All Caps",
+    "artist": "Madvillain, Madlib, MF DOOM",
+    "src": "audio/all-caps.mp3",
+    "cover": "audio/covers/madvillainy.jpg"
+  },
+  {
+    "title": "One Beer",
+    "artist": "MF DOOM",
+    "src": "audio/one-beer.mp3",
+    "cover": "audio/covers/MMFOOD.jpg"
+  },
+  {
+    "title": "Knock Knock",
+    "artist": "MED, Blu & Madlib feat. MF DOOM",
+    "cover": "audio/covers/bad-neighbor.jpg",
+    "src": "audio/knock-knock.mp3"
+  },
+  {
+    "title": "Kon Karne",
+    "artist": "MF DOOM",
+    "cover": "audio/covers/MMFOOD.jpg",
+    "src": "audio/kon-karne.mp3"
+  },
+  {
+    "title": "Doomsday",
+    "artist": "MF DOOM",
+    "cover": "audio/covers/operation-doomsday.jpg",
+    "src": "audio/doomsday.mp3"
+  },
+  {
+    "title": "Rhymes Like Dimes",
+    "artist": "MF DOOM",
+    "cover": "audio/covers/operation-doomsday.jpg",
+    "src": "audio/rhymes-like-dimes.mp3"
+  },
+  {
+    "title": "Next Levels",
+    "artist": "King Geedorah",
+    "cover": "audio/covers/take-me-to-your-leader.jpg",
+    "src": "audio/next-levels.mp3"
+  },
+  {
+    "title": "Rapp Snitch Knishes",
+    "artist": "MF DOOM feat. Mr. Fantastik",
+    "cover": "audio/covers/MMFOOD.jpg",
+    "src": "audio/rapp-snitch-knishes.mp3"
+  },
+  {
+    "title": "Krazy World",
+    "artist": "King Geedorah",
+    "cover": "audio/covers/take-me-to-your-leader.jpg",
+    "src": "audio/krazy-world.mp3"
+  }
 ]

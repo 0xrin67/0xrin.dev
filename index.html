@@ -13,14 +13,12 @@
   <meta property="og:description" content="building bots · training AI · shipping code" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://0xrin.dev/" />
-  <meta property="og:image" content="https://0xrin.dev/assets/og.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="0xrin — developer" />
   <meta name="twitter:description" content="building bots · training AI · shipping code" />
-  <meta name="twitter:image" content="https://0xrin.dev/assets/og.png" />
 
   <title>0xrin — developer</title>
 
@@ -28,24 +26,24 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link rel="stylesheet" href="css/style.css?v=10" />
 </head>
 <body>
-
-  <div id="boot" class="boot" aria-hidden="true">
-    <div class="boot-inner">
-      <div class="boot-brand">0xrin<span class="boot-cursor">_</span></div>
-      <div class="boot-log" id="bootLog"></div>
-    </div>
-  </div>
 
   <canvas id="particles" class="bg-particles" aria-hidden="true"></canvas>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
   <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
   <div class="bg-orb bg-orb-3" aria-hidden="true"></div>
+
+  <div class="snowfield" id="snowfield" aria-hidden="true"></div>
+  <div class="winter-garland" aria-hidden="true">
+    <span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </div>
 
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -66,6 +64,7 @@
         <button class="theme-dot" type="button" data-theme="emerald" style="--d:#4dd39e" aria-label="Emerald"></button>
         <button class="theme-dot" type="button" data-theme="amber" style="--d:#e8b366" aria-label="Amber"></button>
       </div>
+      <button class="nav-link snow-toggle" id="snowToggle" type="button" aria-label="Snow / Снег" aria-pressed="false" hidden>❄</button>
       <button class="nav-link lang-toggle" id="langToggle" type="button" aria-label="Switch language / Сменить язык">RU</button>
     </nav>
 
@@ -78,24 +77,33 @@
 
     <section class="hero">
       <div class="hero-content">
-        <p class="hero-tag reveal"><span class="dot"></span> <span class="status-text" data-i18n="hero.tag1">open for offers</span> <span class="status-sep">·</span> <span class="status-text" data-i18n="hero.tag2">commissioned work</span></p>
+        <p class="hero-tag"><span class="dot"></span> <span class="status-text" data-i18n="hero.tag1">open for offers</span> <span class="status-sep">·</span> <span class="status-text" data-i18n="hero.tag2">commissioned work</span></p>
 
-        <h1 class="hero-name reveal">
+        <h1 class="hero-name">
           <span class="line-no">01</span><span class="code-line"><span class="kw">const</span> <span class="var">dev</span> <span class="op">=</span> <span class="str">"0xrin"</span></span>
         </h1>
 
-        <p class="hero-typed reveal">
+        <p class="hero-typed">
           <span class="line-no">02</span><span class="code-line"><span class="prompt">$</span> <span id="typed" class="typed"></span><span class="cursor">▋</span></span>
         </p>
 
-        <p class="hero-tagline reveal" data-i18n="hero.tagline" data-i18n-html>
+        <p class="hero-tagline" data-i18n="hero.tagline" data-i18n-html>
           <span class="hl">fullstack developer</span>.
         </p>
 
-        <div class="hero-actions reveal">
+        <div class="hero-actions">
           <a href="#work" class="btn btn-primary"><span class="btn-arrow">▸</span> <span data-i18n="hero.viewWork">view work</span></a>
           <a href="#contact" class="btn btn-ghost"><span data-i18n="hero.contactBtn">contact</span> <span class="btn-arrow">→</span></a>
         </div>
+      </div>
+
+      <div class="winter-deer" aria-hidden="true">
+        <span class="winter-deer-animal">
+          <span class="winter-deer-sprite"><img src="assets/deer.png" width="72" height="60" alt="" /></span>
+        </span>
+        <span class="winter-deer-animal">
+          <span class="winter-deer-sprite"><img src="assets/deer.png" width="48" height="40" alt="" /></span>
+        </span>
       </div>
 
       <div class="scroll-hint" aria-hidden="true">
@@ -129,7 +137,7 @@
 <span class="ln">8</span><span class="kw">let</span> <span class="var">me</span> <span class="op">=</span> <span class="type">Dev</span> {
 <span class="ln">9</span>    name: <span class="str">"0xrin"</span>.<span class="fn">into</span>(),
 <span class="ln">10</span>    role: <span class="str">"fullstack dev"</span>.<span class="fn">into</span>(),
-<span class="ln">11</span>    exp_years: <span class="num">3</span>,
+<span class="ln">11</span>    exp_years: <span class="num">4</span>,
 <span class="ln">12</span>    shipping: <span class="kw">true</span>,
 <span class="ln">13</span>};</code></pre>
       </div>
@@ -137,7 +145,7 @@
       <div class="about-grid">
         <div class="about-text reveal">
           <p data-i18n="about.p1" data-i18n-html>
-            I'm <strong>0xrin</strong> — a fullstack developer with <span class="hl">3 years</span> of experience
+            I'm <strong>0xrin</strong> — a fullstack developer with <span class="hl">4 years</span> of experience
             turning ideas into shipped code. I build <span class="hl">telegram bots</span>
             &amp; <span class="hl">mini apps</span>, work with <span class="hl">various databases</span>,
             write <span class="hl">parsers &amp; automation</span>, do <span class="hl">Minecraft</span>
@@ -146,7 +154,7 @@
           <p data-i18n="about.p2" data-i18n-html>
             I've trained and deployed AI models for computer-vision tasks in real-time pipelines
             (YOLO object detection + aimbot, fully self-built &amp; working). Solid <span class="hl">DevOps</span> foundation
-            and comfortable on <span class="hl">Linux</span>. Currently going deeper on Rust and shipping personal projects.
+            and comfortable on <span class="hl">Linux</span>.
           </p>
           <div class="about-stats">
             <div class="stat">
@@ -154,12 +162,8 @@
               <span class="stat-label" data-i18n="stat.projects">// projects shipped</span>
             </div>
             <div class="stat">
-              <span class="stat-num" data-target="3" data-suffix="">0</span>
+              <span class="stat-num" data-target="4" data-suffix="">0</span>
               <span class="stat-label" data-i18n="stat.years">// years coding</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num" data-target="6" data-suffix="">0</span>
-              <span class="stat-label" data-i18n="stat.langs">// active langs</span>
             </div>
           </div>
         </div>
@@ -170,9 +174,6 @@
             <span class="badge">Python</span>
             <span class="badge">JavaScript</span>
             <span class="badge">Node.js</span>
-            <span class="badge badge-soft">Rust <small data-i18n="badge.learning">(learning)</small></span>
-            <span class="badge badge-soft">Java <small data-i18n="badge.learning">(learning)</small></span>
-            <span class="badge badge-soft">C++ <small data-i18n="badge.learning">(learning)</small></span>
             <span class="badge">SQL / DBs</span>
             <span class="badge">PostgreSQL</span>
             <span class="badge">MySQL</span>
@@ -203,9 +204,15 @@
       <div class="projects-grid">
 
         <article class="project-card project-featured reveal">
+          <div class="project-top"><span class="project-tag project-featured-tag" data-i18n="proj.primary">Main project</span></div>
+          <h3 class="project-name">HushChecker</h3>
+          <p class="project-desc" data-i18n="proj.hush.desc">Manage Epic friends and send gifts from the Fortnite Item Shop directly in Telegram.</p>
+          <a href="hushchecker/" class="project-link" data-i18n="proj.hush.link">View project</a>
+        </article>
+
+        <article class="project-card reveal">
           <div class="project-top">
-            <span class="project-hash"># flagship</span>
-            <span class="project-tag project-tag-hot" data-i18n="proj.flagshipTag">FLAGSHIP</span>
+            <span class="project-tag" data-i18n="proj.vision">Computer vision</span>
           </div>
           <h3 class="project-name">ai_aimbot</h3>
           <p class="project-desc" data-i18n="proj.ai.desc">
@@ -215,13 +222,12 @@
           <div class="project-tech">
             <span>python</span><span>pytorch</span><span>yolo</span><span>opencv</span><span>onnx</span>
           </div>
-          <a href="#contact" class="project-link"><span class="prompt">$</span> request_details --flagship</a>
+          <a href="#contact" class="project-link"><span class="prompt">$</span> request_details --vision</a>
         </article>
 
         <article class="project-card reveal">
           <div class="project-top">
-            <span class="project-hash"># bots</span>
-            <span class="project-tag" data-i18n="proj.category">category</span>
+            <span class="project-tag" data-i18n="proj.bots">Telegram bots</span>
           </div>
           <h3 class="project-name">telegram_bots</h3>
           <p class="project-desc" data-i18n="proj.bots.desc">
@@ -236,8 +242,7 @@
 
         <article class="project-card reveal">
           <div class="project-top">
-            <span class="project-hash"># mini-apps</span>
-            <span class="project-tag" data-i18n="proj.category">category</span>
+            <span class="project-tag" data-i18n="proj.mini-apps">Mini apps</span>
           </div>
           <h3 class="project-name">telegram_mini_apps</h3>
           <p class="project-desc" data-i18n="proj.miniapps.desc">
@@ -252,8 +257,7 @@
 
         <article class="project-card reveal">
           <div class="project-top">
-            <span class="project-hash"># automation</span>
-            <span class="project-tag" data-i18n="proj.category">category</span>
+            <span class="project-tag" data-i18n="proj.automation">Automation</span>
           </div>
           <h3 class="project-name">parsers_and_scripts</h3>
           <p class="project-desc" data-i18n="proj.automation.desc">
@@ -268,8 +272,7 @@
 
         <article class="project-card reveal">
           <div class="project-top">
-            <span class="project-hash"># ml</span>
-            <span class="project-tag" data-i18n="proj.category">category</span>
+            <span class="project-tag" data-i18n="proj.ml">Machine learning</span>
           </div>
           <h3 class="project-name">ml_and_training</h3>
           <p class="project-desc" data-i18n="proj.ml.desc">
@@ -284,8 +287,7 @@
 
         <article class="project-card reveal">
           <div class="project-top">
-            <span class="project-hash"># minecraft</span>
-            <span class="project-tag" data-i18n="proj.category">category</span>
+            <span class="project-tag" data-i18n="proj.minecraft">Minecraft</span>
           </div>
           <h3 class="project-name">minecraft_dev</h3>
           <p class="project-desc" data-i18n="proj.minecraft.desc">
@@ -321,7 +323,7 @@
 
           <p class="t-line"><span class="prompt">$</span> cat contact.json</p>
           <pre class="t-out t-json">{
-  "telegram": "<a href="https://t.me/sha256authme" target="_blank" rel="noopener">@sha256authme</a>",
+  "telegram": "<a href="https://t.me/servethebeam" target="_blank" rel="noopener">@servethebeam</a>",
   "discord":  "<a href="https://discord.gg/VVURKyyj" target="_blank" rel="noopener">discord.gg/VVURKyyj</a>",
   "github":   "<a href="https://github.com/0xrin67" target="_blank" rel="noopener">github.com/0xrin67</a>",
   "status":   "available · dm me"
@@ -333,11 +335,11 @@
 
       <div class="contacts-wrap reveal">
 
-        <a href="https://t.me/sha256authme" target="_blank" rel="noopener" class="contact-card">
+        <a href="https://t.me/servethebeam" target="_blank" rel="noopener" class="contact-card">
           <span class="contact-icon"><span class="contact-bracket">[</span>tg<span class="contact-bracket">]</span></span>
           <span class="contact-info">
             <span class="contact-label">telegram</span>
-            <span class="contact-value">@sha256authme</span>
+            <span class="contact-value">@servethebeam</span>
           </span>
           <span class="contact-arrow">↗</span>
         </a>
@@ -378,8 +380,8 @@
         <img class="track-cover" id="trackCover" alt="" />
       </div>
       <div class="track-meta">
-        <span class="track-title" id="trackTitle">--</span>
-        <span class="track-artist" id="trackArtist">no track loaded</span>
+        <span class="track-title" id="trackTitle">I Hear Voices Pt. 1</span>
+        <span class="track-artist" id="trackArtist">MF DOOM</span>
       </div>
       <div class="player-header-controls">
         <button class="ctrl-btn" id="prevBtn" aria-label="Previous track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5h2.2v13H7zM19 5.5v13l-8.5-6.5z"/></svg></button>
@@ -417,8 +419,9 @@
 
   <audio id="audio" preload="metadata"></audio>
 
-  <script src="js/i18n.js?v=3"></script>
-  <script src="js/main.js?v=3"></script>
-  <script src="js/player.js?v=3"></script>
+  <script src="js/i18n.js?v=8"></script>
+  <script src="js/main.js?v=4"></script>
+  <script src="js/player.js?v=7"></script>
+  <script src="js/snow.js?v=2"></script>
 </body>
 </html>

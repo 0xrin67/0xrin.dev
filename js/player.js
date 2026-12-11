@@ -116,7 +116,12 @@
     }
     currentIndex = (index + TRACKS.length) % TRACKS.length;
     const t = TRACKS[currentIndex];
+    audio.pause();
     audio.src = t.src;
+    curTimeEl.textContent = '0:00';
+    durTimeEl.textContent = '0:00';
+    progressFill.style.width = '0%';
+    progressHandle.style.left = '0%';
     trackTitle.textContent = t.title;
     trackArtist.textContent = t.artist;
 
@@ -135,6 +140,7 @@
   }
 
   function play() {
+    if (!TRACKS[currentIndex]) return;
     initAudioContext();
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
     const p = audio.play();
@@ -143,7 +149,10 @@
     }
   }
   function pause() { audio.pause(); }
-  function togglePlay() { if (audio.paused) play(); else pause(); }
+  function togglePlay() {
+    if (audio.paused) play();
+    else pause();
+  }
 
   function setPlayIcon(isPlaying) {
     playBtn.innerHTML = isPlaying ? ICONS.pause : ICONS.play;
@@ -166,14 +175,29 @@
   function renderPlaylist() {
     playlistEl.innerHTML = '';
     TRACKS.forEach((t, i) => {
-      const item = document.createElement('div');
+      const item = document.createElement('button');
+      item.type = 'button';
       item.className = 'playlist-item';
       item.dataset.index = i;
       item.innerHTML = `
         <span class="pl-num">${String(i + 1).padStart(2, '0')}</span>
         <span class="pl-eq"><span></span><span></span><span></span></span>
-        <span class="pl-title">${t.title} <small style="color:var(--fg-mute)">- ${t.artist}</small></span>
+        <span class="pl-title"></span>
       `;
+      const label = item.querySelector('.pl-title');
+      label.textContent = t.title + ' ';
+      const artist = document.createElement('small');
+      artist.textContent = '— ' + t.artist;
+      artist.style.color = 'var(--fg-mute)';
+      label.appendChild(artist);
+      if (t.cover) {
+        const cover = document.createElement('img');
+        cover.className = 'pl-cover';
+        cover.src = t.cover;
+        cover.alt = '';
+        cover.loading = 'lazy';
+        item.insertBefore(cover, label);
+      }
       item.addEventListener('click', () => loadTrack(i, true));
       playlistEl.appendChild(item);
     });
@@ -245,7 +269,7 @@
 
   document.addEventListener('keydown', (e) => {
     const tag = (e.target.tagName || '').toLowerCase();
-    if (tag === 'input' || tag === 'textarea') return;
+    if (['input', 'textarea', 'button', 'a', 'select'].includes(tag) || e.target.isContentEditable) return;
     if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
     else if (e.code === 'ArrowRight' && e.shiftKey) { loadTrack(currentIndex + 1, true); }
     else if (e.code === 'ArrowLeft' && e.shiftKey)  { loadTrack(currentIndex - 1, true); }

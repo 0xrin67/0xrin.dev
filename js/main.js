@@ -47,7 +47,7 @@
 
   console.log('%c[0xrin] main.js loaded', 'color:#b388ff');
 
-  const prefersReduced = false;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const navbar = document.getElementById('navbar');
   const progress = document.getElementById('scrollProgress');
@@ -413,45 +413,6 @@
     apply();
   }, { passive: true });
   window.addEventListener('scroll', apply, { passive: true });
-})();
-
-
-(function () {
-  const boot = document.getElementById('boot');
-  const log = document.getElementById('bootLog');
-  if (!boot) return;
-  const root = document.documentElement;
-  root.classList.add('booting');
-  const steps = [
-    'booting 0xrin.dev',
-    'loading kernel modules',
-    'mounting /dev/skills',
-    'initializing runtime',
-    'connecting to network',
-    'fetching projects',
-    'compiling assets',
-    'starting services',
-    'establishing uplink',
-    'system ready',
-  ];
-  let i = 0;
-  function done() {
-    if (boot.classList.contains('done')) return;
-    boot.classList.add('done');
-    root.classList.remove('booting');
-    setTimeout(() => { if (boot.parentNode) boot.parentNode.removeChild(boot); }, 650);
-  }
-  function next() {
-    if (!log || i >= steps.length) { setTimeout(done, 400); return; }
-    const line = document.createElement('div');
-    line.className = 'boot-line';
-    line.innerHTML = '<span class="boot-prompt">&gt;</span> ' + steps[i] + ' <span class="boot-ok">[ ok ]</span>';
-    log.appendChild(line);
-    i++;
-    setTimeout(next, 360 + Math.random() * 150);
-  }
-  boot.addEventListener('click', done);
-  setTimeout(next, 250);
 })();
 
 
