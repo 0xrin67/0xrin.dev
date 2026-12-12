@@ -16,15 +16,15 @@
       'hero.tag1': 'open for offers',
       'hero.tag2': 'commissioned work',
       'hero.tagline': '<span class="hl">fullstack developer</span>.',
-      'hero.viewWork': 'view work',
-      'hero.contactBtn': 'contact',
+      'hero.viewWork': 'View work',
+      'hero.contactBtn': 'Contact',
 
       'hint.scroll': 'scroll',
       'hint.swipe': 'swipe',
 
       'about.title': 'about',
-      'about.p1': 'I\'m <strong>0xrin</strong> — a fullstack developer with <span class="hl">4 years</span> of experience turning ideas into shipped code. I build <span class="hl">telegram bots</span> &amp; <span class="hl">mini apps</span>, work with <span class="hl">various databases</span>, write <span class="hl">parsers &amp; automation</span>, do <span class="hl">Minecraft</span> development (bots, mods, cheats) and <span class="hl">train neural networks</span> for real tasks.',
-      'about.p2': 'I\'ve trained and deployed AI models for computer-vision tasks in real-time pipelines (YOLO object detection + aimbot, fully self-built &amp; working). Solid <span class="hl">DevOps</span> foundation and comfortable on <span class="hl">Linux</span>.',
+      'about.p1': 'I’m <strong>0xrin</strong>. I’ve spent <span class="hl">4 years</span> building web apps, <span class="hl">Telegram bots</span> and <span class="hl">Mini Apps</span>. I also work with databases, write parsers and automation scripts, and make bots, mods and cheats for <span class="hl">Minecraft</span>.',
+      'about.p2': 'For my computer vision project, I labelled the images, trained <span class="hl">YOLO</span> and ran the model in real time. I also work with <span class="hl">Linux</span> and handle deployments.',
 
       'stat.projects': '// projects shipped',
       'stat.years': '// years coding',
@@ -67,17 +67,17 @@
       'nav.cta': '~/связаться',
 
       'hero.tag1': 'открыт к заказам',
-      'hero.tag2': 'любая работа',
+      'hero.tag2': 'фриланс',
       'hero.tagline': '<span class="hl">fullstack-разработчик</span>.',
-      'hero.viewWork': 'смотреть проекты',
-      'hero.contactBtn': 'контакты',
+      'hero.viewWork': 'Проекты',
+      'hero.contactBtn': 'Контакты',
 
       'hint.scroll': 'скролл',
       'hint.swipe': 'свайп',
 
       'about.title': 'обо мне',
-      'about.p1': 'Я <strong>0xrin</strong> — fullstack-разработчик с опытом <span class="hl">4 года</span>, превращаю идеи в готовый код. Делаю <span class="hl">телеграм-ботов</span> и <span class="hl">мини-приложения</span>, работаю с <span class="hl">разными базами данных</span>, пишу <span class="hl">парсеры и автоматизацию</span>, занимаюсь разработкой под <span class="hl">Minecraft</span> (боты, моды, читы) и <span class="hl">обучаю нейросети</span> под реальные задачи.',
-      'about.p2': 'Обучал и разворачивал AI-модели для компьютерного зрения в real-time пайплайнах (YOLO-детекция объектов + aimbot, полностью собран с нуля). Уверенная база в <span class="hl">DevOps</span>, комфортно работаю в <span class="hl">Linux</span>.',
+      'about.p1': 'Я <strong>0xrin</strong>. Уже <span class="hl">4 года</span> занимаюсь веб-разработкой. Делаю <span class="hl">ботов</span> и <span class="hl">мини-приложения для Telegram</span>, работаю с базами данных, пишу парсеры и скрипты. Для <span class="hl">Minecraft</span> делаю ботов, моды и читы.',
+      'about.p2': 'В проекте по компьютерному зрению сам разметил изображения и обучил <span class="hl">YOLO</span> распознавать объекты в реальном времени. Работаю в <span class="hl">Linux</span> и сам разворачиваю свои проекты.',
 
       'stat.projects': '// проектов задеплоено',
       'stat.years': '// года в кодинге',
@@ -112,14 +112,14 @@
 
   var DYNAMIC = {
     en: {
-      typed: ['building bots', 'training AI', 'shipping code', 'mining minecraft', 'breaking limits'],
+      typed: ['building bots', 'training YOLO', 'modding Minecraft', 'writing Python'],
       memes: ['git push --force | pray', '0 bugs (that I know of)', 'built at 3am, deployed at 4'],
       noTrackTitle: 'no tracks',
       noTrackArtistEdit: 'edit tracks.json',
       noTrackArtistDrop: 'drop mp3 into /audio',
     },
     ru: {
-      typed: ['пишу ботов', 'обучаю нейросети', 'пишу код', 'ломаю границы'],
+      typed: ['пишу ботов', 'обучаю YOLO', 'делаю моды', 'пишу на Python'],
       memes: ['0 багов (как я знаю)', 'собрано в 3 ночи, задеплоено в 4'],
       noTrackTitle: 'нет треков',
       noTrackArtistEdit: 'отредактируй tracks.json',

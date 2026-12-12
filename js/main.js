@@ -14,8 +14,9 @@
     s.setProperty('--neon', t.neon);
     s.setProperty('--neon-bright', t.bright);
     s.setProperty('--neon-dim', t.dim);
+    s.setProperty('--accent-rgb', t.rgb);
     s.setProperty('--magenta', t.magenta);
-    s.setProperty('--neon-glow', 'rgba(' + t.rgb + ', 0.55)');
+    s.setProperty('--neon-glow', 'rgba(' + t.rgb + ', 0.46)');
     s.setProperty('--border', 'rgba(' + t.rgb + ', 0.2)');
     s.setProperty('--border-strong', 'rgba(' + t.rgb + ', 0.4)');
     window.__accentRGB = t.rgb;
@@ -45,7 +46,6 @@
 (function () {
   'use strict';
 
-  console.log('%c[0xrin] main.js loaded', 'color:#b388ff');
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -56,9 +56,10 @@
     const y = window.scrollY;
     navbar.classList.toggle('scrolled', y > 30);
     const h = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+    progress.style.transform = 'scaleX(' + (h > 0 ? Math.max(0, Math.min(1, y / h)) : 0) + ')';
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
   onScroll();
 
   const menuToggle = document.getElementById('menuToggle');
@@ -83,18 +84,15 @@
   });
 
   const reveals = document.querySelectorAll('.reveal');
-  if (prefersReduced || !('IntersectionObserver' in window)) {
-    reveals.forEach(el => el.classList.add('visible'));
-  } else {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry, i) => {
-        if (entry.isIntersecting) {
-          const delay = Math.min(i * 50, 200);
-          setTimeout(() => entry.target.classList.add('visible'), delay);
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting, boundingClientRect } of entries) {
+        if (target.classList.contains('card-slot') && isIntersecting) io.unobserve(target);
+        const below = !isIntersecting && boundingClientRect.top >= window.innerHeight;
+        target.classList.toggle('pending', below);
+        target.classList.toggle('entering', isIntersecting);
+      }
+    });
     reveals.forEach(el => io.observe(el));
   }
 
@@ -111,8 +109,10 @@
     if (typedEl) {
       if (prefersReduced) {
         typedEl.textContent = phrases[0];
+        window.addEventListener('langchange', () => {
+          typedEl.textContent = window.I18N.dyn('typed')[0];
+        });
       } else {
-        console.log('%c[0xrin] typewriter started', 'color:#b388ff');
         let pi = 0, ci = 0, deleting = false;
 
         function tick() {
@@ -189,65 +189,6 @@
     counters.forEach(animateCounter);
   }
 
-  const canvas = document.getElementById('particles');
-  if (canvas && !prefersReduced) {
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    let w, h, rafId;
-
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-      const density = Math.min(Math.floor((w * h) / 22000), 60);
-      particles = Array.from({ length: density }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 1.2 + 0.3,
-        vx: (Math.random() - 0.5) * 0.2,
-        vy: (Math.random() - 0.5) * 0.2,
-        a: Math.random() * 0.4 + 0.15,
-      }));
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      for (const p of particles) {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
-        if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${window.__accentRGB || '179, 136, 255'}, ${p.a})`;
-        ctx.fill();
-      }
-
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const d = dx * dx + dy * dy;
-          if (d < 12000) {
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(${window.__accentRGB || '179, 136, 255'}, ${0.1 * (1 - d / 12000)})`;
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        }
-      }
-      rafId = requestAnimationFrame(draw);
-    }
-
-    resize();
-    draw();
-    window.addEventListener('resize', resize);
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) cancelAnimationFrame(rafId);
-      else draw();
-    });
-  }
-
   const termTypeEl = document.getElementById('termType');
   const termCommands = (window.I18N && window.I18N.common('terminalCommands')) || [
     'git push origin main',
@@ -307,22 +248,6 @@
     runTermTyper();
   }
 
-  document.querySelectorAll('.project-card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width;
-      const py = (e.clientY - rect.top) / rect.height;
-      card.style.setProperty('--mx', (px * 100) + '%');
-      card.style.setProperty('--my', (py * 100) + '%');
-      const rx = (0.5 - py) * 9;
-      const ry = (px - 0.5) * 9;
-      card.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-6px)';
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
-
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -343,137 +268,13 @@
 
 
 (function () {
-  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (!fine) return;
-  let targetY = window.scrollY;
-  let curY = window.scrollY;
-  let raf = null;
-  const ease = 0.14;
-  const maxY = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  function tick() {
-    curY += (targetY - curY) * ease;
-    if (Math.abs(targetY - curY) < 0.4) { curY = targetY; window.scrollTo(0, curY); raf = null; return; }
-    window.scrollTo(0, curY);
-    raf = requestAnimationFrame(tick);
-  }
-  function innerScrollable(el) {
-    while (el && el !== document.body && el !== document.documentElement) {
-      if (el.scrollHeight > el.clientHeight) {
-        const oy = getComputedStyle(el).overflowY;
-        if (oy === 'auto' || oy === 'scroll') return true;
-      }
-      el = el.parentElement;
-    }
-    return false;
-  }
-  window.addEventListener('wheel', (e) => {
-    if (e.ctrlKey || e.deltaMode !== 0) return;
-    if (innerScrollable(e.target)) return;
-    e.preventDefault();
-    targetY = Math.max(0, Math.min(maxY(), targetY + e.deltaY));
-    if (raf === null) { curY = window.scrollY; raf = requestAnimationFrame(tick); }
-  }, { passive: false });
-  window.addEventListener('scroll', () => { if (raf === null) targetY = window.scrollY; }, { passive: true });
-  window.addEventListener('resize', () => { targetY = Math.min(targetY, maxY()); });
-})();
-
-
-(function () {
   const fab = document.getElementById('playerFab');
   const player = document.getElementById('player');
   if (!fab || !player) return;
   fab.addEventListener('click', () => {
     const shown = player.classList.toggle('show-mobile');
     fab.classList.toggle('active', shown);
+    fab.setAttribute('aria-expanded', String(shown));
     fab.setAttribute('aria-label', shown ? 'Hide music player' : 'Show music player');
   });
-})();
-
-
-(function () {
-  const orbs = [
-    { el: document.querySelector('.bg-orb-1'), depth: 0.5 },
-    { el: document.querySelector('.bg-orb-2'), depth: -0.7 },
-    { el: document.querySelector('.bg-orb-3'), depth: 0.4 },
-  ].filter(o => o.el);
-  if (!orbs.length) return;
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-  let mx = 0, my = 0;
-  function apply() {
-    const sy = window.scrollY;
-    for (const o of orbs) {
-      const x = mx * o.depth * 18;
-      const y = my * o.depth * 18 + sy * o.depth * 0.04;
-      o.el.style.translate = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
-    }
-  }
-  window.addEventListener('mousemove', (e) => {
-    mx = (e.clientX / window.innerWidth - 0.5) * 2;
-    my = (e.clientY / window.innerHeight - 0.5) * 2;
-    apply();
-  }, { passive: true });
-  window.addEventListener('scroll', apply, { passive: true });
-})();
-
-
-(function () {
-  if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
-  var root = document.documentElement;
-  var arrow = document.createElement('div');
-  arrow.className = 'cur-arrow';
-  arrow.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 2 L3 21 L8 16 L11 22.5 L13.7 21.4 L10.8 15 L17 15 Z" stroke="rgba(8,4,16,0.55)" stroke-width="1.2" stroke-linejoin="round"></path></svg>';
-  var glow = document.createElement('div');
-  glow.className = 'cur-glow';
-  function attach() {
-    if (!document.body) return;
-    document.body.appendChild(glow);
-    document.body.appendChild(arrow);
-    root.classList.add('has-cursor');
-  }
-  if (document.body) attach();
-  else document.addEventListener('DOMContentLoaded', attach);
-  var path = arrow.querySelector('path');
-
-  var mx = window.innerWidth / 2, my = window.innerHeight / 2;
-  var gx = mx, gy = my;
-  var visible = false;
-  var lastHex = '';
-  var hoverSel = 'a, button, input, textarea, select, summary, label, [role="button"], .theme-dot, .project-card';
-
-  window.addEventListener('mousemove', function (e) {
-    mx = e.clientX; my = e.clientY;
-    if (!visible) {
-      visible = true;
-      arrow.classList.add('visible');
-      glow.classList.add('visible');
-    }
-  });
-  document.addEventListener('mouseleave', function () {
-    visible = false;
-    arrow.classList.remove('visible');
-    glow.classList.remove('visible');
-  });
-  document.addEventListener('mousedown', function () { arrow.classList.add('down'); });
-  document.addEventListener('mouseup', function () { arrow.classList.remove('down'); });
-  document.addEventListener('mouseover', function (e) {
-    if (e.target.closest && e.target.closest(hoverSel)) {
-      arrow.classList.add('hover'); glow.classList.add('hover');
-    }
-  });
-  document.addEventListener('mouseout', function (e) {
-    if (e.target.closest && e.target.closest(hoverSel)) {
-      arrow.classList.remove('hover'); glow.classList.remove('hover');
-    }
-  });
-
-  function frame() {
-    gx += (mx - gx) * 0.18;
-    gy += (my - gy) * 0.18;
-    arrow.style.transform = 'translate(' + mx + 'px, ' + my + 'px)';
-    glow.style.transform = 'translate(' + gx + 'px, ' + gy + 'px)';
-    var hex = window.__accentHex || '#b388ff';
-    if (hex !== lastHex) { lastHex = hex; if (path) path.setAttribute('fill', hex); }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
 })();

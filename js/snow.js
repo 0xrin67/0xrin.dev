@@ -8,25 +8,32 @@
   let preference = null;
   try { preference = localStorage.getItem(key); } catch { /* Optional preference storage. */ }
 
+  const compact = matchMedia('(max-width: 680px)');
   function update() {
     const enabled = preference === null ? !reducedMotion.matches : preference === 'on';
     control.setAttribute('aria-pressed', String(enabled));
     field.hidden = !enabled;
-    if (!enabled || field.childElementCount) return;
+    const count = compact.matches ? 76 : 168;
+    if (!enabled || field.childElementCount === count) return;
 
-    const count = window.matchMedia('(max-width: 680px)').matches ? 32 : 66;
     const flakes = document.createDocumentFragment();
     for (let index = 0; index < count; index += 1) {
       const flake = document.createElement('i');
-      flake.style.setProperty('--x', Math.random() * 100 + '%');
-      flake.style.setProperty('--size', 1.5 + Math.random() * 4 + 'px');
-      flake.style.setProperty('--duration', 7 + Math.random() * 13 + 's');
-      flake.style.setProperty('--delay', -Math.random() * 20 + 's');
-      flake.style.setProperty('--opacity', .25 + Math.random() * .52);
-      flake.style.setProperty('--drift', -45 + Math.random() * 90 + 'px');
+      const depth = Math.random() ** 2;
+      const crystal = index % 14 === 0;
+      const size = crystal ? 8 + Math.random() * 6 : 1.4 + depth * 4;
+      const duration = 21 - depth * 13 + Math.random() * 4;
+      if (crystal) flake.className = 'crystal';
+      else if (depth > .65) flake.className = 'near';
+      flake.style.setProperty('--x', (index + Math.random()) / count * 100 + '%');
+      flake.style.setProperty('--size', size + 'px');
+      flake.style.setProperty('--duration', duration + 's');
+      flake.style.setProperty('--delay', -Math.random() * duration + 's');
+      flake.style.setProperty('--opacity', crystal ? .52 : .28 + depth * .49);
+      flake.style.setProperty('--drift', (Math.random() - .5) * 112 + 'px');
       flakes.append(flake);
     }
-    field.append(flakes);
+    field.replaceChildren(flakes);
   }
 
   control.hidden = false;
@@ -35,6 +42,7 @@
     try { localStorage.setItem(key, preference); } catch { /* Keep the current setting. */ }
     update();
   });
+  compact.addEventListener('change', update);
   reducedMotion.addEventListener('change', update);
   update();
 })();

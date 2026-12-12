@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 60" shape-rendering="crispEdges">
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      #twig { transform-origin: 36px 39px; animation: wave 6s ease-in-out infinite; }
+      @keyframes wave { 0%, 62%, 86%, 100% {transform: rotate(0)} 68%,80% {transform:rotate(-18deg)} 74% {transform:rotate(8deg)} }
+    }
+  </style>
+  <path fill="#6957a9" d="M8 55h6v-2h24v2h6v2h-6v1H13v-1H8Z"/>
+  <g fill="#c08280">
+    <path d="M16 40h-4v-3H9v-2H6v-3H1v-2h5v-6h2v7h2v2h3v3h3Z"/>
+    <path id="twig" d="M35 41v-4h3v-2h3v-3h2v-8h2v6h2v-2h3v2h-2v2h-3v2h-2v3h-3v2h-2v2Z"/>
+  </g>
+  <path fill="#9d91dc" d="M17 29h17v3h3v4h3v5h2v9h-2v3h-4v2h-4v1H19v-1h-5v-2h-3v-4H9v-9h2v-4h3v-4h3Z"/>
+  <path fill="#d0d5ff" d="M17 29h16v4h3v4h2v9h-2v4h-4v2H16v-2h-4v-3H9v-7h2v-4h3v-4h3Z"/>
+  <path fill="#f3f6ff" d="M15 35h15v3h3v8h-3v2H16v-2h-4v-7h3Z"/>
+  <path fill="#a69ae6" d="M16 14h18v3h3v10h-3v3H16v-2h-3V17h3Z"/>
+  <path fill="#eef5ff" d="M16 15h17v3h2v7h-3v3H16v-2h-3v-8h3Z"/>
+  <path fill="#fff" d="M16 17h9v2h-7v3h-3v-4h1Z"/>
+  <path fill="#271c46" d="M20 20h3v3h-3ZM30 20h3v3h-3ZM25 37h3v3h-3ZM25 44h3v3h-3ZM25 50h3v3h-3Z"/>
+  <path fill="#ff9abb" d="M16 24h5v2h-5ZM32 24h3v2h-3Z"/>
+  <path fill="#ff8048" d="M26 23h6v1h6v1h-7v1h-5Z"/>
+  <path fill="#ffcf69" d="M26 23h6v1h-6Z"/>
+  <path fill="#59457e" d="M22 26h2v1h-2ZM25 27h3v1h-3ZM29 26h2v1h-2Z"/>
+  <path fill="#ad2265" d="M14 28h20v2h2v3h-3v1H20v8h-6V32h-2v-3h2Z"/>
+  <path fill="#ff4788" d="M14 28h20v4H19v9h-5Z"/>
+  <path fill="#ffd092" d="M19 28h3v4h-3ZM28 28h3v4h-3ZM14 36h5v2h-5Z"/>
+  <path fill="#aa236a" d="M13 14v-4h2V7h3V5h3V3h8v3h3v3h2v5Z"/>
+  <path fill="#ff4987" d="M14 13v-3h2V7h3V5h9v3h2v5Z"/>
+  <path fill="#ffd499" d="M16 9h14v2H16Z"/>
+  <path fill="#d6cdff" d="M11 13h25v4H11ZM22 0h5v1h1v4h-2v1h-5V1h1Z"/>
+  <path fill="#fff" d="M12 13h19v3H12ZM22 0h4v4h-5V1h1Z"/>
+</svg>
